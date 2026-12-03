@@ -80,12 +80,20 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 
    Los datos se guardan como CSV en `data/raw/` (no se sube al repositorio). Si un archivo ya existe, se lee de ahí y no se vuelve a consultar la API. Para usar otra fecha de corte: `--fecha-fin AAAA-MM-DD`.
 
+4. Preprocesar los datos (limpieza, objetivo, partición temporal, escalado y ventanas):
+
+   ```bash
+   python scripts/preprocessing/main.py
+   ```
+
+   Los resultados quedan en `data/processed/`. Las decisiones están en la [definición de los datos](docs/data/data_definition.md#preprocesamiento-y-preparación-para-el-modelado).
+
 ## Avance
 
 | Etapa | Fechas | Estado |
 |---|---|---|
-| 1. Entendimiento del negocio y carga de datos | 23 al 29 de noviembre de 2026 | En curso |
-| 2. Preprocesamiento, modelos de referencia y primeros modelos de DL | 30 de noviembre al 6 de diciembre de 2026 | Pendiente |
+| 1. Entendimiento del negocio y carga de datos | 23 al 29 de noviembre de 2026 | Entregada |
+| 2. Preprocesamiento, modelos de referencia y primeros modelos de DL | 30 de noviembre al 6 de diciembre de 2026 | En curso |
 | 3. Modelamiento avanzado | 7 al 13 de diciembre de 2026 | Pendiente |
 | 4. Evaluación y entrega final | 14 al 20 de diciembre de 2026 | Pendiente |
 

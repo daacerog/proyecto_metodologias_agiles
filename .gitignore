@@ -8,7 +8,7 @@ credentials*
 notebooks_guia/
 
 # Datos descargados (caché local)
-data/
+/data/
 
 # Plantilla de variables de entorno (sin claves): sí se versiona
 !.env.example

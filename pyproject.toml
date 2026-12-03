@@ -13,7 +13,10 @@ dependencies = [
     "pandas",
     "requests",
     "yfinance",
-    "fredapi"
+    "fredapi",
+    "holidays",
+    "matplotlib",
+    "seaborn"
 ]
 
 [tool.setuptools.packages.find]
