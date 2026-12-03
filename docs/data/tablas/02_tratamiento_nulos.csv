@@ -1,0 +1,7 @@
+,nulos_crudo,pct_crudo,nulos_antes,anulados,festivos,huecos_fuente,interpolados,con_respaldo,nulos_despues
+wti_spot,256,4.93,247,1,184,62,20,34,193
+brent_spot,165,3.18,155,0,151,4,2,0,153
+wti_fut_close,185,3.56,7,2,5,0,0,0,7
+brent_fut_close,381,7.34,57,0,4,53,33,20,4
+ovx_close,274,5.28,5,0,5,0,0,0,5
+vix_close,184,3.54,3,0,3,0,0,0,3

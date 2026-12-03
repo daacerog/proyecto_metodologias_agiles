@@ -1,0 +1,4 @@
+,archivo,filas,columnas,inicio,fin,frecuencia_dias,disco_MB,nulos
+spot,fred_spot_2007-01-01_2026-11-23.csv,5191,2,2007-01-01,2026-11-23,1,0.118,421
+mercado,yahoo_mercado_2007-01-01_2026-11-23.csv,5011,16,2007-01-02,2026-11-23,1,1.461,1216
+inventarios,eia_inventarios_2007-01-01_2026-11-23.csv,1037,1,2007-01-05,2026-11-13,7,0.019,0

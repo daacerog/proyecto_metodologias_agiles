@@ -1,0 +1,7 @@
+,,filas,media,mediana,p95,max
+wti,entrenamiento,2831.0,33.77,28.65,75.21,125.33
+wti,validacion,689.0,38.69,31.5,62.29,198.0
+wti,prueba,1208.0,38.76,36.47,75.48,108.69
+brent,entrenamiento,2831.0,30.69,27.04,65.95,101.25
+brent,validacion,735.0,39.14,30.83,128.94,164.07
+brent,prueba,1209.0,36.7,33.48,71.8,113.4
