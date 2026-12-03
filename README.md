@@ -88,12 +88,20 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 
    Los resultados quedan en `data/processed/`. Las decisiones están en la [definición de los datos](docs/data/data_definition.md#preprocesamiento-y-preparación-para-el-modelado).
 
+5. Ejecutar el análisis exploratorio:
+
+   ```bash
+   python scripts/eda/main.py
+   ```
+
+   Las figuras quedan en `docs/data/figuras/` y las tablas en `docs/data/tablas/`. Los hallazgos están en el [reporte de datos](docs/data/data_summary.md).
+
 ## Avance
 
 | Etapa | Fechas | Estado |
 |---|---|---|
 | 1. Entendimiento del negocio y carga de datos | 23 al 29 de noviembre de 2026 | Entregada |
-| 2. Preprocesamiento, modelos de referencia y primeros modelos de DL | 30 de noviembre al 6 de diciembre de 2026 | En curso |
+| 2. Preprocesamiento, modelos de referencia y primeros modelos de DL | 30 de noviembre al 6 de diciembre de 2026 | Preprocesamiento y análisis exploratorio entregados; modelos en curso |
 | 3. Modelamiento avanzado | 7 al 13 de diciembre de 2026 | Pendiente |
 | 4. Evaluación y entrega final | 14 al 20 de diciembre de 2026 | Pendiente |
 
