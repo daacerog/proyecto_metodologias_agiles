@@ -16,7 +16,11 @@ dependencies = [
     "fredapi",
     "holidays",
     "matplotlib",
-    "seaborn"
+    "seaborn",
+    "scipy",
+    "scikit-learn",
+    "arch",
+    "tensorflow"
 ]
 
 [tool.setuptools.packages.find]
