@@ -20,7 +20,8 @@ dependencies = [
     "scipy",
     "scikit-learn",
     "arch",
-    "tensorflow"
+    "tensorflow",
+    "statsmodels"
 ]
 
 [tool.setuptools.packages.find]
