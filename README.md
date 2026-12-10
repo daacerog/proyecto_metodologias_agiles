@@ -36,17 +36,21 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 ├── docs/
 │   ├── business_understanding/   # Project Charter
 │   ├── data/                     # Definición, diccionario y resumen de los datos
-│   ├── modeling/                 # Modelos baseline y reporte de modelos
+│   ├── modeling/                 # Características, modelos baseline y reporte de modelos
 │   ├── deployment/               # Documentación de despliegue
 │   └── acceptance/               # Reporte de salida
 ├── scripts/                      # Scripts que se ejecutan, uno por etapa
 │   ├── data_acquisition/         # Carga de datos
 │   ├── eda/
+│   ├── features/                 # Extracción y selección de características
 │   ├── preprocessing/
 │   ├── training/
 │   └── evaluation/
 ├── src/volatilidad/              # Paquete de Python con la implementación
-│   └── database/                 # Descarga y caché de las fuentes de datos
+│   ├── database/                 # Descarga y caché de las fuentes de datos
+│   ├── preprocessing/            # Limpieza, objetivo, partición, escalado y ventanas
+│   ├── features/                 # Características candidatas, selección y conjuntos para los modelos
+│   └── evaluation/               # Métricas, Diebold-Mariano y análisis por régimen
 ├── .env.example                  # Plantilla de las API keys
 └── pyproject.toml
 ```
@@ -95,6 +99,14 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
    ```
 
    Las figuras quedan en `docs/data/figuras/` y las tablas en `docs/data/tablas/`. Los hallazgos están en el [reporte de datos](docs/data/data_summary.md).
+
+6. Extraer y seleccionar las características:
+
+   ```bash
+   python scripts/features/main.py
+   ```
+
+   Construye 15 características candidatas, las evalúa con cuatro técnicas de selección (Spearman, información mutua, Lasso e importancia por permutación) y guarda las elegidas en `data/processed/seleccion_<activo>.json`. La justificación está en [extracción y selección de características](docs/modeling/feature_engineering.md).
 
 ## Avance
 
