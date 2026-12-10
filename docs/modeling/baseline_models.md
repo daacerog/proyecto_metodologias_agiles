@@ -109,8 +109,8 @@ Además se aplica la **prueba de Diebold-Mariano** (con la corrección de Harvey
 | Modelo | WTI calma (716) | WTI turbulencia (492) | Brent calma (717) | Brent turbulencia (492) |
 |---|---|---|---|---|
 | Persistencia | 0,270 | 0,408 | 0,352 | 0,470 |
-| GARCH(1,1) | 0,188 | 0,315 | 0,222 | 0,367 |
-| HAR-RV | 0,197 | 0,352 | 0,246 | 0,421 |
+| GARCH(1,1) | 0,188 | 0,315 | 0,222 | 0,366 |
+| HAR-RV | 0,197 | 0,352 | 0,246 | 0,420 |
 | HAR-RV-OVX | **0,154** | **0,138** | **0,176** | **0,191** |
 
 **Validación (2019-2021).** El orden de los modelos es el mismo: en QLIKE a 22 días, HAR-RV-OVX (0,691 en WTI, 0,588 en Brent) < HAR-RV (1,014 / 0,687) ≈ GARCH (0,953 / 0,697) < Persistencia (1,287 / 0,856). Los errores son más altos que en prueba porque la validación incluye el COVID y el precio negativo del WTI en 2020.

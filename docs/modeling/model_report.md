@@ -157,7 +157,7 @@ En turbulencia, la GRU es la mejor a 5 días en WTI (0,245 frente a 0,272 del HA
 
 ![Pronósticos Brent](figuras/evaluacion_brent_prueba.png)
 
-Las tablas completas están en `tablas/evaluacion_<activo>_*.csv`.
+Las tablas completas están en `tablas/evaluacion_<activo>_*.csv`. Las redes y la evaluación de este reporte salen de una misma corrida completa del proyecto. Los modelos de referencia de esa corrida pueden diferir en el tercer decimal de las tablas `baseline_<activo>_*.csv` del [reporte de línea base](baseline_models.md), que se generaron con otra descarga de los datos de Yahoo Finance (que revisa algunos precios históricos). Ninguna conclusión cambia.
 
 ### Por qué se elige la GRU
 

@@ -36,7 +36,7 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 ├── docs/
 │   ├── business_understanding/   # Project Charter
 │   ├── data/                     # Definición, diccionario y resumen de los datos
-│   ├── modeling/                 # Características, modelos baseline y reporte de modelos
+│   ├── modeling/                 # Características, línea base, modelo final, tablas y figuras
 │   ├── deployment/               # Documentación de despliegue
 │   └── acceptance/               # Reporte de salida
 ├── scripts/                      # Scripts que se ejecutan, uno por etapa
@@ -44,12 +44,13 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 │   ├── eda/
 │   ├── features/                 # Extracción y selección de características
 │   ├── preprocessing/
-│   ├── training/
-│   └── evaluation/
+│   ├── training/                 # baseline.py (referencias) y main.py (Deep Learning)
+│   └── evaluation/               # Comparación de todos los modelos
 ├── src/volatilidad/              # Paquete de Python con la implementación
 │   ├── database/                 # Descarga y caché de las fuentes de datos
 │   ├── preprocessing/            # Limpieza, objetivo, partición, escalado y ventanas
 │   ├── features/                 # Características candidatas, selección y conjuntos para los modelos
+│   ├── models/                   # Modelos econométricos y redes neuronales
 │   └── evaluation/               # Métricas, Diebold-Mariano y análisis por régimen
 ├── .env.example                  # Plantilla de las API keys
 └── pyproject.toml
@@ -108,13 +109,45 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 
    Construye 15 características candidatas, las evalúa con cuatro técnicas de selección (Spearman, información mutua, Lasso e importancia por permutación) y guarda las elegidas en `data/processed/seleccion_<activo>.json`. La justificación está en [extracción y selección de características](docs/modeling/feature_engineering.md).
 
+7. Entrenar los modelos de referencia (Persistencia, GARCH(1,1), HAR-RV y HAR-RV-OVX):
+
+   ```bash
+   python scripts/training/baseline.py
+   ```
+
+   Guarda los pronósticos en `data/predicciones/` y las tablas y figuras en `docs/modeling/`. Los resultados están en el [reporte de línea base](docs/modeling/baseline_models.md).
+
+8. Entrenar los modelos de Deep Learning (MLP, LSTM, GRU, TCN, Transformer y GARCH-LSTM):
+
+   ```bash
+   python scripts/training/main.py                          # ~1,5 h en CPU
+   python scripts/training/main.py --modelos GRU --activos wti   # solo una parte
+   ```
+
+   Hace una búsqueda aleatoria de hiperparámetros y promedia 3 semillas por modelo. Usa la GPU automáticamente si TensorFlow la encuentra (en Windows, solo dentro de WSL2 y con `pip install "tensorflow[and-cuda]"`).
+
+9. Comparar todos los modelos:
+
+   ```bash
+   python scripts/evaluation/main.py --referencia HAR-RV-OVX
+   ```
+
+   Calcula MAE, RMSE, RMSE_log y QLIKE, la prueba de Diebold-Mariano y el desempeño por régimen. Los resultados están en el [reporte del modelo final](docs/modeling/model_report.md).
+
+## Resultados de la fase 3
+
+- **Variables de entrada:** de 15 candidatas se seleccionan 6 por crudo. Combinan la volatilidad implícita (OVX) con la volatilidad realizada diaria, semanal, mensual y trimestral.
+- **Mejor modelo de referencia:** HAR-RV-OVX. Supera al GARCH(1,1) con diferencia significativa en los tres horizontes y en ambos crudos.
+- **Modelo final de Deep Learning:** GRU. Supera al GARCH en 5 de 6 casos y empata estadísticamente con el HAR-RV-OVX en los 6 (QLIKE a 22 días de 0,153 frente a 0,148 en WTI).
+- **Conclusión:** el Deep Learning mejora a la referencia estándar de la industria (GARCH), pero no a un modelo lineal que incluye el OVX. Para operar se recomienda el HAR-RV-OVX, y la GRU como segunda opinión en turbulencia.
+
 ## Avance
 
 | Etapa | Fechas | Estado |
 |---|---|---|
 | 1. Entendimiento del negocio y carga de datos | 23 al 29 de noviembre de 2026 | Entregada |
-| 2. Preprocesamiento, modelos de referencia y primeros modelos de DL | 30 de noviembre al 6 de diciembre de 2026 | Preprocesamiento y análisis exploratorio entregados; modelos en curso |
-| 3. Modelamiento avanzado | 7 al 13 de diciembre de 2026 | Pendiente |
+| 2. Preprocesamiento, modelos de referencia y primeros modelos de DL | 30 de noviembre al 6 de diciembre de 2026 | Entregada (los modelos se completaron en la etapa 3) |
+| 3. Modelamiento avanzado | 7 al 13 de diciembre de 2026 | Entregada |
 | 4. Evaluación y entrega final | 14 al 20 de diciembre de 2026 | Pendiente |
 
 ---
