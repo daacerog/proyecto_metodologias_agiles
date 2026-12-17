@@ -6,13 +6,13 @@ Uso, desde la raíz del repositorio:
 """
 
 import argparse
-import os
 from pathlib import Path
 
 import pandas as pd
 
 from volatilidad.database.fuentes import (
     cargar_con_cache,
+    cargar_env,
     descargar_eia,
     descargar_fred,
     descargar_yahoo,
@@ -22,18 +22,6 @@ from volatilidad.database.fuentes import (
 RAIZ = Path(__file__).resolve().parents[2]
 FECHA_INICIO = "2007-01-01"
 FECHA_FIN = "2026-11-23"
-
-
-def cargar_env(ruta):
-    """Carga variables KEY=VALOR de un archivo .env sin sobrescribir las que ya existen."""
-    if not ruta.exists():
-        return
-    for linea in ruta.read_text(encoding="utf-8").splitlines():
-        linea = linea.strip()
-        if not linea or linea.startswith("#") or "=" not in linea:
-            continue
-        clave, valor = linea.split("=", 1)
-        os.environ.setdefault(clave.strip(), valor.strip().strip('"').strip("'"))
 
 
 def main():

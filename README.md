@@ -45,13 +45,17 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 │   ├── features/                 # Extracción y selección de características
 │   ├── preprocessing/
 │   ├── training/                 # baseline.py (referencias) y main.py (Deep Learning)
-│   └── evaluation/               # Comparación de todos los modelos
+│   ├── evaluation/               # Comparación de todos los modelos
+│   └── deployment/               # Exportar los modelos y pronosticar con datos del día
 ├── src/volatilidad/              # Paquete de Python con la implementación
 │   ├── database/                 # Descarga y caché de las fuentes de datos
 │   ├── preprocessing/            # Limpieza, objetivo, partición, escalado y ventanas
 │   ├── features/                 # Características candidatas, selección y conjuntos para los modelos
 │   ├── models/                   # Modelos econométricos y redes neuronales
-│   └── evaluation/               # Métricas, Diebold-Mariano y análisis por régimen
+│   ├── evaluation/               # Métricas, Diebold-Mariano y análisis por régimen
+│   └── deployment/               # Carga de los modelos exportados e inferencia diaria
+├── despliegue/artefactos/        # Modelos exportados (coeficientes, escalado y pesos)
+├── tests/                        # Pruebas del despliegue
 ├── .env.example                  # Plantilla de las API keys
 └── pyproject.toml
 ```
@@ -133,6 +137,24 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
    ```
 
    Calcula MAE, RMSE, RMSE_log y QLIKE, la prueba de Diebold-Mariano y el desempeño por régimen. Los resultados están en el [reporte del modelo final](docs/modeling/model_report.md).
+
+10. Pronosticar con los datos del día (requiere solo los pasos 1 y 2, porque los modelos exportados están en el repositorio):
+
+    ```bash
+    python scripts/deployment/pronosticar.py
+    ```
+
+    Descarga los últimos dos años de datos y entrega la volatilidad esperada a 1, 5 y 22 días desde la última sesión cerrada. Si una fuente falla, usa la última copia descargada y lo advierte. Los detalles están en la [documentación del despliegue](docs/deployment/deploymentdoc.md).
+
+11. Volver a exportar los modelos, si se reentrenan, y correr las pruebas:
+
+    ```bash
+    python scripts/deployment/exportar.py
+    pip install -e ".[dev]"
+    pytest
+    ```
+
+    Exporta el HAR-RV-OVX y, si sus pesos están en `data/modelos/`, también la GRU.
 
 ## Resultados de la fase 3
 

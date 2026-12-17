@@ -12,6 +12,18 @@ URL_EIA = "https://api.eia.gov/v2/petroleum/stoc/wstk/data/"
 SERIE_EIA = "WCESTUS1"
 
 
+def cargar_env(ruta):
+    """Carga variables KEY=VALOR de un archivo .env sin sobrescribir las que ya existen."""
+    if not ruta.exists():
+        return
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith("#") or "=" not in linea:
+            continue
+        clave, valor = linea.split("=", 1)
+        os.environ.setdefault(clave.strip(), valor.strip().strip('"').strip("'"))
+
+
 def leer_clave(nombre):
     """Lee una API key de las variables de entorno y, si no está, la pide por consola."""
     clave = os.environ.get(nombre)

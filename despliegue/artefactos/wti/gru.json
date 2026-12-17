@@ -1,0 +1,70 @@
+{
+  "modelo": "GRU",
+  "variables": [
+    "log_ovx",
+    "vpark_22d",
+    "vpark_5d",
+    "rango",
+    "vpas_66d",
+    "prima_vol"
+  ],
+  "largo_ventana": 60,
+  "pesos": [
+    "GRU_semilla0.keras",
+    "GRU_semilla1.keras",
+    "GRU_semilla2.keras"
+  ],
+  "smearing": {
+    "vol_1d": 1.4682148694992065,
+    "vol_5d": 1.1193492412567139,
+    "vol_22d": 1.0736931562423706
+  },
+  "preprocesador": {
+    "percentiles": [
+      0.005,
+      0.995
+    ],
+    "limites": {
+      "log_ovx": {
+        "inferior": 2.7476873590902113,
+        "superior": 4.504902148183884
+      },
+      "vpark_22d": {
+        "inferior": 11.414600575184249,
+        "superior": 105.4673928904638
+      },
+      "vpark_5d": {
+        "inferior": 10.546187374836958,
+        "superior": 112.1306896625408
+      },
+      "rango": {
+        "inferior": 12.728373335669781,
+        "superior": 200.9157127112346
+      },
+      "vpas_66d": {
+        "inferior": 13.056436682613615,
+        "superior": 100.2033163831973
+      },
+      "prima_vol": {
+        "inferior": -0.4383138013940567,
+        "superior": 0.7290851513420108
+      }
+    },
+    "media": {
+      "log_ovx": 3.5316502491727375,
+      "vpark_22d": 32.66108345089664,
+      "vpark_5d": 32.088535588206504,
+      "rango": 51.03449552783491,
+      "vpas_66d": 34.33667076718661,
+      "prima_vol": 0.12921511749829426
+    },
+    "desviacion": {
+      "log_ovx": 0.3510923322484308,
+      "vpark_22d": 15.989064236794338,
+      "vpark_5d": 17.011916120057098,
+      "rango": 31.261074819062703,
+      "vpas_66d": 16.922023585118712,
+      "prima_vol": 0.21351649169580691
+    }
+  }
+}
