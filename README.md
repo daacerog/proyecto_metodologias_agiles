@@ -156,6 +156,15 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 
     Exporta el HAR-RV-OVX y, si sus pesos están en `data/modelos/`, también la GRU.
 
+12. Encender la API de pronóstico con Docker:
+
+    ```bash
+    docker build -t volatilidad .
+    docker run --rm --env-file .env -p 127.0.0.1:8000:8000 volatilidad
+    ```
+
+    Luego abrir http://localhost:8000/docs. La instalación, el uso y el mantenimiento están en la [documentación del despliegue](docs/deployment/deploymentdoc.md).
+
 ## Resultados de la fase 3
 
 - **Variables de entrada:** de 15 candidatas se seleccionan 6 por crudo. Combinan la volatilidad implícita (OVX) con la volatilidad realizada diaria, semanal, mensual y trimestral.

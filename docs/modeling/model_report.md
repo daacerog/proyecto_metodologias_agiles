@@ -161,7 +161,7 @@ Las tablas completas están en `tablas/evaluacion_<activo>_*.csv`. Las redes y l
 
 ### Por qué se elige la GRU
 
-1. **Es la única red que empata con el HAR-RV-OVX en todos los casos** y además supera al GARCH en 5 de 6. El GARCH-LSTM tiene un rendimiento parecido, pero necesita estimar primero un GARCH, lo que agrega un paso y una dependencia más.
+1. **Empata con el HAR-RV-OVX en todos los casos** y además supera al GARCH en 5 de 6. El MLP y el GARCH-LSTM también empatan en todo, pero el MLP supera al GARCH solo en 3 de 6 y el GARCH-LSTM, que lo supera en los 6, necesita estimar primero un GARCH, lo que agrega un paso y una dependencia más.
 2. **Es estable ante los choques.** En el choque de 2026, la GRU sigue el pico de volatilidad (alrededor del 100 %), mientras que la TCN llega a pronosticar 340 % y el MLP 250 %.
 3. **Es pequeña** (18.179 parámetros, 1 capa de 64 unidades) y converge rápido (unas 14 épocas).
 
