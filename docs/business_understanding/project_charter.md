@@ -29,7 +29,7 @@ Cada día la mesa decide cuánta de esa exposición cubrir con contratos de futu
 
 ### Excluye:
 
-- La implementación en producción del sistema de pronóstico.
+- La implementación en producción del sistema de pronóstico. El despliegue de la fase 4 es un prototipo que corre en un solo equipo (ver [`docs/deployment/deploymentdoc.md`](../deployment/deploymentdoc.md)).
 
 ## Metodología
 
