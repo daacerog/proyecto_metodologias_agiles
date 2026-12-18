@@ -26,7 +26,8 @@ def cargar_env(ruta):
 
 def leer_clave(nombre):
     """Lee una API key de las variables de entorno y, si no está, la pide por consola."""
-    clave = os.environ.get(nombre)
+    # `docker run --env-file` conserva las comillas y espacios que cargar_env sí quita.
+    clave = os.environ.get(nombre, "").strip().strip("\"'")
     if clave:
         return clave
     return getpass(f"Ingrese {nombre}: ")
