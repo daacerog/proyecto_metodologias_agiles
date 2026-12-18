@@ -1,0 +1,8 @@
+# Solo entra a la imagen lo que la API necesita.
+*
+!src
+!scripts/deployment
+!despliegue
+**/__pycache__
+**/*.egg-info
+**/.env
