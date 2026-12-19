@@ -187,7 +187,7 @@ Las tablas completas están en `tablas/evaluacion_<activo>_*.csv`. Las redes y l
 - Los parámetros quedan fijos desde 2018. En producción convendría reentrenar periódicamente.
 - Los resultados de las redes pueden variar ligeramente entre equipos por el no determinismo de TensorFlow en CPU, aunque las semillas son fijas.
 
-**Próximos pasos (fase 4).** Backtest del VaR con el modelo recomendado (porcentaje de excepciones y prueba de Kupiec), comparación de funciones de pérdida (MSE frente a una pérdida tipo QLIKE en el entrenamiento) y evaluación de la combinación GRU + HAR-RV-OVX con más detalle.
+**Próximos pasos.** El backtest del VaR (porcentaje de excepciones y pruebas de Kupiec y Christoffersen) se hizo en la fase 4 y está en el [informe de salida](../acceptance/exit_report.md). Quedan pendientes la comparación de funciones de pérdida (MSE frente a una pérdida tipo QLIKE en el entrenamiento) y la evaluación de la combinación GRU + HAR-RV-OVX con más detalle.
 
 ## Referencias
 

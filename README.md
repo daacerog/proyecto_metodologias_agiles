@@ -38,24 +38,24 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 │   ├── data/                     # Definición, diccionario y resumen de los datos
 │   ├── modeling/                 # Características, línea base, modelo final, tablas y figuras
 │   ├── deployment/               # Documentación de despliegue
-│   └── acceptance/               # Reporte de salida
+│   └── acceptance/               # Reporte de salida y backtest del VaR
 ├── scripts/                      # Scripts que se ejecutan, uno por etapa
 │   ├── data_acquisition/         # Carga de datos
 │   ├── eda/
 │   ├── features/                 # Extracción y selección de características
 │   ├── preprocessing/
 │   ├── training/                 # baseline.py (referencias) y main.py (Deep Learning)
-│   ├── evaluation/               # Comparación de todos los modelos
+│   ├── evaluation/               # Comparación de los modelos y backtest del VaR
 │   └── deployment/               # Exportar los modelos y pronosticar con datos del día
 ├── src/volatilidad/              # Paquete de Python con la implementación
 │   ├── database/                 # Descarga y caché de las fuentes de datos
 │   ├── preprocessing/            # Limpieza, objetivo, partición, escalado y ventanas
 │   ├── features/                 # Características candidatas, selección y conjuntos para los modelos
 │   ├── models/                   # Modelos econométricos y redes neuronales
-│   ├── evaluation/               # Métricas, Diebold-Mariano y análisis por régimen
+│   ├── evaluation/               # Métricas, Diebold-Mariano, régimen y backtest del VaR
 │   └── deployment/               # Carga de los modelos exportados e inferencia diaria
 ├── despliegue/artefactos/        # Modelos exportados (coeficientes, escalado y pesos)
-├── tests/                        # Pruebas del despliegue
+├── tests/                        # Pruebas del despliegue y del backtest
 ├── .env.example                  # Plantilla de las API keys
 └── pyproject.toml
 ```
@@ -138,6 +138,14 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 
    Calcula MAE, RMSE, RMSE_log y QLIKE, la prueba de Diebold-Mariano y el desempeño por régimen. Los resultados están en el [reporte del modelo final](docs/modeling/model_report.md).
 
+   Para el backtest del VaR a 1 día con los modelos desplegados (pruebas de Kupiec y Christoffersen), después del paso 7:
+
+   ```bash
+   python scripts/evaluation/backtest_var.py
+   ```
+
+   Los resultados y su interpretación están en el [informe de salida](docs/acceptance/exit_report.md).
+
 10. Pronosticar con los datos del día (requiere solo los pasos 1 y 2, porque los modelos exportados están en el repositorio):
 
     ```bash
@@ -165,11 +173,12 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 
     Luego abrir http://localhost:8000/docs. La instalación, el uso y el mantenimiento están en la [documentación del despliegue](docs/deployment/deploymentdoc.md).
 
-## Resultados de la fase 3
+## Resultados
 
 - **Variables de entrada:** de 15 candidatas se seleccionan 6 por crudo. Combinan la volatilidad implícita (OVX) con la volatilidad realizada diaria, semanal, mensual y trimestral.
 - **Mejor modelo de referencia:** HAR-RV-OVX. Supera al GARCH(1,1) con diferencia significativa en los tres horizontes y en ambos crudos.
 - **Modelo final de Deep Learning:** GRU. Supera al GARCH en 5 de 6 casos y empata estadísticamente con el HAR-RV-OVX en los 6 (QLIKE a 22 días de 0,153 frente a 0,148 en WTI).
+- **Backtest del VaR a 1 día (2022-2026):** al 95 %, el HAR-RV-OVX, la GRU y el GARCH pasan las pruebas de Kupiec y Christoffersen en ambos crudos. Al 99 % sobran excepciones por las colas pesadas del crudo. Detalle en el [informe de salida](docs/acceptance/exit_report.md).
 - **Conclusión:** el Deep Learning mejora a la referencia estándar de la industria (GARCH), pero no a un modelo lineal que incluye el OVX. Para operar se recomienda el HAR-RV-OVX, y la GRU como segunda opinión en turbulencia.
 
 ## Avance
@@ -179,7 +188,7 @@ Más información en la [definición de los datos](docs/data/data_definition.md)
 | 1. Entendimiento del negocio y carga de datos | 23 al 29 de noviembre de 2026 | Entregada |
 | 2. Preprocesamiento, modelos de referencia y primeros modelos de DL | 30 de noviembre al 6 de diciembre de 2026 | Entregada (los modelos se completaron en la etapa 3) |
 | 3. Modelamiento avanzado | 7 al 13 de diciembre de 2026 | Entregada |
-| 4. Evaluación y entrega final | 14 al 20 de diciembre de 2026 | Pendiente |
+| 4. Evaluación y entrega final | 14 al 20 de diciembre de 2026 | Entregada |
 
 ---
 
